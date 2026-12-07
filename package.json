@@ -1,0 +1,17 @@
+{
+  "name": "neuralos",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "corepack pnpm --filter @neuralos/web dev",
+    "build": "corepack pnpm --filter @neuralos/web build",
+    "lint": "corepack pnpm --filter @neuralos/web lint",
+    "typecheck": "corepack pnpm --filter @neuralos/web typecheck",
+    "test": "corepack pnpm --filter @neuralos/web test",
+    "test:e2e": "corepack pnpm --filter @neuralos/web test:e2e",
+    "api:test": "python -m pytest apps/api/tests -q",
+    "api:dev": "python -m uvicorn app.main:app --reload --app-dir apps/api",
+    "api:check": "python -m compileall -q apps/api"
+  },
+  "devDependencies": { "typescript": "^5.7.3" }
+}
