@@ -26,7 +26,10 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="NEURALOS API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[str(origin).rstrip("/") for origin in settings.api_cors_origins],
+    allow_origins=[
+        *[str(origin).rstrip("/") for origin in settings.api_cors_origins],
+        "https://neural-os-bice.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
